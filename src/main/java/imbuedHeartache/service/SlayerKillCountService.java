@@ -75,7 +75,7 @@ public class SlayerKillCountService {
 
                     // avoid overwriting a higher kc
                     Integer oldKc = getSlayerKc(mob);
-                    if (oldKc != null && oldKc >= kc) {
+                    if (oldKc >= kc) {
                         continue;
                     }
                 } else {
@@ -90,18 +90,19 @@ public class SlayerKillCountService {
 
     public void upsertSlayerKc(String mob, int kc) {
         if (kc == 0) return;
-        int kcCount = configManager.getRSProfileConfiguration("imbuedHeartAchePlugin", "kc_" + mob.toLowerCase(), int.class);
-        if (kc < 0 && kcCount > 0) {
-            int savedKc = configManager.getRSProfileConfiguration("imbuedHeartAchePlugin", "kc_" + mob.toLowerCase(), int.class);
-            savedKc++;
-            configManager.setRSProfileConfiguration("imbuedHeartAchePlugin", "kc_" + mob.toLowerCase(), savedKc);
+        Integer configKcCount = configManager.getRSProfileConfiguration("imbuedHeartAchePlugin", "kc_" + mob.toLowerCase(), int.class);
+        int kcCount = configKcCount == null ? 0 : configKcCount;
+        if (kc < 0) {
+            kcCount++;
+            configManager.setRSProfileConfiguration("imbuedHeartAchePlugin", "kc_" + mob.toLowerCase(), kcCount);
         } else {
             configManager.setRSProfileConfiguration("imbuedHeartAchePlugin", "kc_" + mob.toLowerCase(), kc);
         }
     }
 
     private Integer getSlayerKc(String mob) {
-        return configManager.getRSProfileConfiguration("imbuedHeartAchePlugin", "kc_" + mob.toLowerCase(), int.class);
+        Integer configKcCount = configManager.getRSProfileConfiguration("imbuedHeartAchePlugin", "kc_" + mob.toLowerCase(), int.class);
+        return configKcCount == null ? 0 : configKcCount;
     }
 
     private Double calculateHeartRate(boolean elite) {
@@ -113,7 +114,6 @@ public class SlayerKillCountService {
         monsters.forEach((monster, rarity) -> {
             if (rarity == 0) return;
             Integer amount = getSlayerKc(monster);
-            if (Objects.isNull(amount)) return;
             double calculatedSuperiors = (double) amount / superiorRate;
             rates.add(calculatedSuperiors / rarity);
         });
