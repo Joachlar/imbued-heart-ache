@@ -22,7 +22,7 @@ public class LootLoggerPanel extends PluginPanel {
 
 
         final PluginErrorPanel errorPanel = new PluginErrorPanel();
-        errorPanel.setBorder(new EmptyBorder(10, 25, 10, 25));
+        errorPanel.setBorder(new EmptyBorder(1, 25, 1, 25));
         errorPanel.setContent("Imbued Heartache", "Please select the folder named 'loots' in your .runelite directory");
         JButton findLootsFolderBtn = new JButton("Select loots folder");
         fetchFromFolder(client, slayerKillCountService, findLootsFolderBtn);
@@ -75,6 +75,36 @@ public class LootLoggerPanel extends PluginPanel {
         JLabel label13 = new JLabel();
         label13.setFont(FontManager.getRunescapeBoldFont());
         label13.setText(" -> loots");
+        JLabel label14 = new JLabel();
+        label14.setFont(FontManager.getRunescapeBoldFont());
+        label14.setText(" ");
+        JLabel label15 = new JLabel();
+        label15.setFont(FontManager.getRunescapeBoldFont());
+        label15.setText(" ");
+        JLabel label16 = new JLabel();
+        label16.setFont(FontManager.getRunescapeBoldFont());
+        label16.setText(" ");
+        JLabel label17 = new JLabel();
+        label17.setFont(FontManager.getRunescapeBoldFont());
+        label17.setText("Clarification:");
+        JLabel label18 = new JLabel();
+        label18.setFont(FontManager.getRunescapeBoldFont());
+        label18.setText("This only works with");
+        JLabel label19 = new JLabel();
+        label19.setFont(FontManager.getRunescapeBoldFont());
+        label19.setText("Loot Logger Plugin!");
+        JLabel label20 = new JLabel();
+        label20.setFont(FontManager.getRunescapeBoldFont());
+        label20.setText(" ");
+        JLabel label21 = new JLabel();
+        label21.setFont(FontManager.getRunescapeBoldFont());
+        label21.setText("All other monsters");
+        JLabel label22 = new JLabel();
+        label22.setFont(FontManager.getRunescapeBoldFont());
+        label22.setText("works without!");
+        JLabel label23 = new JLabel();
+        label23.setFont(FontManager.getRunescapeBoldFont());
+        label23.setText("This is just a bonus :-)");
 
         this.add(label);
         this.add(label1);
@@ -90,6 +120,16 @@ public class LootLoggerPanel extends PluginPanel {
         this.add(label11);
         this.add(label12);
         this.add(label13);
+        this.add(label14);
+        this.add(label15);
+        this.add(label16);
+        this.add(label17);
+        this.add(label18);
+        this.add(label19);
+        this.add(label20);
+        this.add(label21);
+        this.add(label22);
+        this.add(label23);
 
         this.setBackground(ColorScheme.DARKER_GRAY_COLOR);
         this.setOpaque(false);
